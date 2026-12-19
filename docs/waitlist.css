@@ -1,0 +1,27 @@
+.waitlist{max-width:510px;margin-top:26px;letter-spacing:normal}
+.waitlist .sender-form-field{color:var(--ink)}
+.waitlist .sender-form-field:not(:empty) + .waitlistFallback{display:none}
+.challenge .studioHero .actions{margin:20px 0 0}
+.joinInner{grid-template-columns:1.12fr 1fr;row-gap:32px}
+.offer,.joinInner>div{min-width:0}
+.offer .waitlist{margin:0}
+.offer .planner{margin-top:22px}
+#waitlist-privacy{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:20px;color:#dfded8;font-size:14px}
+#waitlist-privacy summary{cursor:pointer;width:fit-content}
+#waitlist-privacy p{max-width:80ch;margin-top:10px;font-size:14px}
+#waitlist-privacy a{text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:850px){.joinInner{grid-template-columns:1fr}}
+.studioHero .waitlist{max-width:540px}
+.challenge .offer{padding:clamp(20px,2vw,36px);background:#101110f5;border-radius:20px}
+.challenge .offer ul{margin-bottom:24px}
+.challenge .offer .waitlist{max-width:none}
+.challenge .offer .planner{font-size:14px;color:#dddcd6}
+@media(max-width:650px){.challenge .studioHero .wrap{padding-top:clamp(252px,66vw,390px)}}
+.waitlistBand .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding-block:clamp(42px,5vw,86px)}
+.waitlistBand p{margin-top:14px;font-size:clamp(17px,1.35vw,24px)}
+.waitlistBand .waitlist{margin:0;width:100%;max-width:565px;justify-self:end}
+.waitlistBand .wrap>div{min-width:0}
+@media(max-width:850px){
+  .waitlistBand .wrap{grid-template-columns:1fr;gap:24px}
+  .waitlistBand .waitlist{justify-self:start}
+}

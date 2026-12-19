@@ -8,18 +8,23 @@ const img=(name,alt='',load='lazy')=>`<img src="assets/${name}.webp" alt="${alt}
 const brand='<a class="brand" href="index.html" aria-label="Chase Premone home"><img width="67" height="36" alt="" src="assets/mark.svg"></a>'
 const button=(url,text,style='primary',icon=right)=>`<a class="btn ${style}" href="${url}">${text} ${icon}</a>`
 const heading=(title,url,label)=>`<div class="sectionhead"><h2>${title}</h2><a class="inline" href="${url}">${label} ${url.startsWith('https:')?diag:right}</a></div>`
-const footer=`<footer><div class="wrap"><div class="footnav">${brand}<a href="films.html">Films</a><a href="resources.html">Free resources</a><a href="challenge.html">Challenge</a><a href="store.html">Store</a><a href="partnerships.html">Partnerships</a><a href="contact.html">Work with me ${diag}</a></div><div class="footbase"><span>© Chase Premone</span><a href="https://joinstudioofone.com/">Studio of One ${diag}</a><a href="${youtube}">YouTube ${diag}</a><a href="${notes}">Substack ${diag}</a><a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a></div></div></footer>`
+const footer=`<footer><div class="wrap"><div class="footnav">${brand}<a href="films.html">Films</a><a href="resources.html">Free resources</a><a href="/challenge">Challenge</a><a href="store.html">Store</a><a href="partnerships.html">Partnerships</a><a href="contact.html">Work with me ${diag}</a></div><div class="footbase"><span>© Chase Premone</span><a href="https://joinstudioofone.com/">Studio of One ${diag}</a><a href="${youtube}">YouTube ${diag}</a><a href="${notes}">Substack ${diag}</a><a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a></div></div></footer>`
 function page(id,content,description){
- const nav=Object.entries(links).map(([slug,name])=>`<a href="${slug}.html" ${slug===id?'aria-current="page"':''}>${name}</a>`)
+ const nav=Object.entries(links).map(([slug,name])=>`<a href="${slug==='challenge'?'/challenge':slug+'.html'}" ${slug===id?'aria-current="page"':''}>${name}</a>`)
  const header=`<header><div class="wrap topbar">${brand}<nav id="menu" aria-label="Main">${nav.slice(0,-1).join('')}</nav>${button('contact.html','Work with me','contact',diag)}<button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></header>`
  write(id+'.html',`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${id==='index'?'Chase Premone — Documentary filmmaker':(id==='challenge'?'Studio of One · 30-day challenge':links[id])+' — Chase Premone'}</title>
 <meta name="description" content="${description}">
-<link rel="canonical" href="https://chasepremone.com/${id==='index'?'':id+'.html'}">
+<link rel="canonical" href="https://chasepremone.com/${id==='index'?'':id==='challenge'?'challenge':id+'.html'}">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script>${id==='challenge'?`
+<link rel="stylesheet" href="waitlist.css">
+<script>
+  if (location.pathname === '/challenge.html') history.replaceState(history.state, '', '/challenge' + location.search + location.hash)
+</script>
+<script defer src="waitlist.js"></script>`:''}</head>
 <body class="${id}"><a class="skip" href="#main">Skip to content</a>${header}
 <main id="main">${content}</main>${footer}</body></html>\n`)
 }
@@ -35,14 +40,14 @@ const hero=`<section class="hero" aria-label="Chase Premone">
 <div class="wrap intro"><div class="eyebrow mono"><i></i>Documentary filmmaker</div>
 <h1>Chase<br>Premone<span>.</span></h1>
 <p>I make films about how the world works.<br>I teach creators how to work with AI.</p>
-<div class="actions">${button('resources.html','Free resources')}${button('challenge.html','Explore the challenge','secondary',diag)}</div></div>
+<div class="actions">${button('resources.html','Free resources')}${button('/challenge','Explore the challenge','secondary',diag)}</div></div>
 <div class="wrap herofoot"><a class="scroll mono" href="#studio">${down} Scroll to explore</a>
 <div class="controls" role="group" aria-label="Featured work"><button data-dir="-1" aria-label="Previous image">${right}</button>
 <div class="thumbs">${slides.map(([s,t],i)=>`<button data-index="${i}" aria-label="${t}" aria-pressed="${!i}">${img(s,'','eager')}</button>`).join('')}</div>
 <button data-dir="1" aria-label="Next image">${right}</button></div></div>
 </section>`
 const featured=`<section class="wrap block" id="films">${heading('Selected films','films.html','View all films')}${filmGrid(3)}</section>`
-const studio=`<section class="wrap studio" id="studio"><div>${img('screening','A solo editor working beneath a panoramic projection of desert dunes')}</div><div><div class="mono kicker">30-day challenge</div><h2>Become a<br>Studio of One.</h2><p>Learn how to combine AI tools to take your own ideas from concept to publication. A self-paced, 30-day challenge for independent creators.</p><div class="actions">${button('challenge.html','Explore the challenge','ink',right)}</div></div></section>`
+const studio=`<section class="wrap studio" id="studio"><div>${img('screening','A solo editor working beneath a panoramic projection of desert dunes')}</div><div><div class="mono kicker">30-day challenge</div><h2>Become a<br>Studio of One.</h2><p>Learn how to combine AI tools to take your own ideas from concept to publication. A self-paced, 30-day challenge for independent creators.</p><div class="actions">${button('/challenge','Explore the challenge','ink',right)}</div></div></section>`
 const artwork=[
  ['orbital','Exploded 3D view','An orbital telescope separated into its optical components'],
  ['terminal','Vector illustration','A bright orange bag travels through a cutaway of an airport terminal'],
@@ -135,7 +140,10 @@ const packs=[['01','contours','Research agents','Agent files','Build a research 
 page('store',`<section class="wrap block">${title('Studio of One','Store','<div class="mono status">Coming soon</div>')}
 <div class="products">${packs.map(([n,s,t,kind,desc,list])=>`<article><div class="cover">${img(s,'','eager')}<div class="mono">Studio of One <span>Vol. ${n}</span></div><h2>${t}<em>.</em></h2></div><h3>${kind}</h3><p>${desc}</p><details><summary>What’s in the bundle?</summary><p>${list}</p></details></article>`).join('')}</div>
 <div class="more">${button('resources.html','Browse free resources','ink')}</div></section>`,'Preview upcoming Studio of One bundles for researching and making films.')
-const offerLink = `<a class="btn primary" href="#join">Enrollment coming soon ${down}</a>`
+const waitlist = `<div class="waitlist">
+  <div class="sender-form-field" data-sender-form-id="2f3ddbd6e1b1463dFOA"></div>
+  <a class="btn primary waitlistFallback" href="https://stats.sender.net/forms/dGZ5j3/view">Join the waitlist ${diag}</a>
+</div>`
 const audiences = [
  ['01-content-creators','Content creators','A creator wearing orange headphones edits a film at his desk','Whether you make long-form videos for YouTube or short clips for Instagram and TikTok, use AI to research ideas, write in your own voice and spend less time in the edit.'],
  ['02-cofounders','Entrepreneurs','Two cofounders reviewing print samples together beside an orange desk lamp','You know how to explain what you do on a call. Use AI to turn that pitch into a video for your homepage or an ad you can test on a small budget.'],
@@ -206,8 +214,9 @@ page('challenge',`
     <div class="eyebrow mono"><i></i>30-day AI creator challenge <span>Self-paced</span></div>
     <h1>Become a<br><span>Studio of One.</span></h1>
     <p>Learn how to use AI to do the work of an entire creative team, from your first idea to the moment you hit publish.</p>
-    <div class="actions">${offerLink}<a class="inline" href="#plan">What you’ll learn ${down}</a></div>
-    <a class="host" href="#chase">${img('chase-orange','','eager')} With Chase Premone</a>
+    ${waitlist}
+    <div class="actions"><a class="inline" href="#plan">What you’ll learn ${down}</a>
+    <a class="host" href="#chase">${img('chase-orange','','eager')} With Chase Premone</a></div>
   </div>
 </section>
 <section class="wrap studioWork band" id="audience">
@@ -232,6 +241,15 @@ page('challenge',`
   <div><div class="kicker mono">Inside the challenge</div><h2>What you get<span>.</span></h2><p class="introText">You’ll work on your own ideas as you go. You might finish a script, build a library of visuals for your brand or put together an edit you’re ready to publish.</p>
   ${extras.map(([t,d])=>`<div class="included">${check}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
 </section>
+<section class="waitlistBand dark" aria-labelledby="opening">
+  <div class="wrap">
+    <div><div class="kicker mono">Studio of One</div>
+      <h2 id="opening">Want in<span>?</span></h2>
+      <p>I’ll email you as soon as enrollment opens.</p>
+    </div>
+    ${waitlist}
+  </div>
+</section>
 <section class="teacher" id="chase"><div class="wrap band">
   <div><div class="kicker mono">Your instructor</div><h2>Hey, I’m Chase<span>.</span></h2>
   <p>I make documentaries and short videos about how the world works. I also cover what’s happening in AI and test new tools on my own productions.</p>
@@ -252,10 +270,14 @@ page('challenge',`
 <section id="join" class="dark"><div class="wrap band joinInner">
   <div><div class="kicker mono">The 30-day challenge</div><h2>Become a Studio of One with Chase<span>.</span></h2>
   <p>Bring the idea you’ve been putting off. Let’s figure out how you can make it with the time and budget you have.</p></div>
-  <div class="offer"><h3>Enrollment coming soon<span>.</span></h3>
+  <div class="offer"><h3>Join the waitlist<span>.</span></h3>
   <ul>${['30-day challenge at your own pace','Recorded walkthroughs and project files','AI skills, prompts and digital assets'].map(s=>`<li>${check}${s}</li>`).join('')}</ul>
-  <p>Get a head start with the free workflow planner. Use it to figure out where AI could save you time or money on your next project.</p>
-  <a href="studio-brief.txt" class="btn primary" download>Get the free planner ${fileIcon}</a></div>
+  ${waitlist}
+  <a class="inline planner" href="studio-brief.txt" download>Get the free planner ${fileIcon}</a>
+  </div>
+  <details id="waitlist-privacy"><summary>Waitlist privacy policy</summary>
+    <p>When you join, I use Sender to store your email address and send you Studio of One updates, including a heads-up when the challenge opens. You can unsubscribe using the link in any email or contact me at <a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a> to have your address removed.</p>
+  </details>
 </div></section>`,'Become a Studio of One with Chase Premone. A self-paced, 30-day challenge to learn how to combine AI tools and create independently from idea to publication.')
 
 const reels=['CgSvsUKhdXB','ChdGt0njvFn','CPW4YsrBbg5','C5V6wBfB2Gc','CgzsS7NhruU','CO-pH45hqCL']
