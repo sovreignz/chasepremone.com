@@ -248,7 +248,6 @@ page('challenge',`
   <div class="chapters">${topics.map(([title,short,body],i)=>`<details name="chapter" ${i===0?'open':''}>
   <summary><span class="mono">${String(i+1).padStart(2,'0')}</span><span>${title}<small>${short}</small></span></summary>
   <div class="lesson"><p>${body}</p></div></details>`).join('')}</div>
-  <div class="actions"><a href="studio-brief.txt" download class="btn primary">Free workflow planner ${fileIcon}</a></div>
 </div></section>
 <section class="wrap band kitSplit">
   <div class="desk">${img('desk','Printed frames, storyboard and a color swatch on a director’s desk')}</div>
@@ -287,7 +286,6 @@ page('challenge',`
   <div class="offer"><h3>Join the waitlist<span>.</span></h3>
   <ul>${['30-day challenge at your own pace','Recorded walkthroughs and project files','AI skills, prompts and digital assets'].map(s=>`<li>${check}${s}</li>`).join('')}</ul>
   ${waitlist('bottom')}
-  <a class="inline planner" href="studio-brief.txt" download>Get the free planner ${fileIcon}</a>
   </div>
   <details id="waitlist-privacy"><summary>Waitlist privacy policy</summary>
     <p>When you join, I use Sender to store your email address and send you Studio of One updates, including a heads-up when the challenge opens. You can unsubscribe using the link in any email or contact me at <a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a> to have your address removed.</p>
