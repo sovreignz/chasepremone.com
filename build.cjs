@@ -137,9 +137,9 @@ page('store',`<section class="wrap block">${title('Studio of One','Store','<div 
 <div class="more">${button('resources.html','Browse free resources','ink')}</div></section>`,'Preview upcoming Studio of One bundles for researching and making films.')
 const offerLink = `<a class="btn primary" href="#join">Enrollment coming soon ${down}</a>`
 const audiences = [
- ['echo','Musicians & artists','A portrait of a musician with orange fabric streaming in the wind','You know how your music should sound. Now you can explore what it looks like, too. Build a visual identity that carries through your cover art, videos and live shows.'],
- ['signal','E-commerce brands','Headphones with an orange cable on black sand','Get more out of the product photos you already have. Try different settings, make ad variations and see what’s worth spending money on before you book another shoot.'],
- ['sprint','Content creators','A runner in an orange shell crossing dark volcanic terrain','Whether you make long-form videos for YouTube or short clips for Instagram and TikTok, use AI to research ideas, write in your own voice and spend less time in the edit.']
+ ['01-content-creators','Content creators','A creator wearing orange headphones edits a film at his desk','Whether you make long-form videos for YouTube or short clips for Instagram and TikTok, use AI to research ideas, write in your own voice and spend less time in the edit.'],
+ ['02-cofounders','Entrepreneurs','Two cofounders reviewing print samples together beside an orange desk lamp','You know how to explain what you do on a call. Use AI to turn that pitch into a video for your homepage or an ad you can test on a small budget.'],
+ ['03-musicians-and-artists','Musicians & artists','A musician by the sea with orange fabric blowing behind her','You know how your music should sound. Now you can explore what it looks like, too. Build a visual identity that carries through your cover art, videos and live shows.']
 ]
 const topics = [
  ['The foundations of AI creativity','What one person can do now and where AI still falls short.','You can hear a script before you record it or see a rough version of a shoot before you book a location. We’ll start with how AI models work, how to give them useful context and why a few good references can get you closer to what you want than a page of instructions.'],
