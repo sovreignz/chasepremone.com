@@ -20,11 +20,11 @@ function page(id,content,description){
 <link rel="canonical" href="https://chasepremone.com/${id==='index'?'':id==='challenge'?'challenge':id+'.html'}">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>${id==='challenge'?`
-<link rel="stylesheet" href="waitlist.css">
+<link rel="stylesheet" href="waitlist.css?v=2">
 <script>
   if (location.pathname === '/challenge.html') history.replaceState(history.state, '', '/challenge' + location.search + location.hash)
 </script>
-<script defer src="waitlist.js"></script>`:''}</head>
+<script defer src="waitlist.js?v=2"></script>`:''}</head>
 <body class="${id}"><a class="skip" href="#main">Skip to content</a>${header}
 <main id="main">${content}</main>${footer}</body></html>\n`)
 }
@@ -140,9 +140,23 @@ const packs=[['01','contours','Research agents','Agent files','Build a research 
 page('store',`<section class="wrap block">${title('Studio of One','Store','<div class="mono status">Coming soon</div>')}
 <div class="products">${packs.map(([n,s,t,kind,desc,list])=>`<article><div class="cover">${img(s,'','eager')}<div class="mono">Studio of One <span>Vol. ${n}</span></div><h2>${t}<em>.</em></h2></div><h3>${kind}</h3><p>${desc}</p><details><summary>What’s in the bundle?</summary><p>${list}</p></details></article>`).join('')}</div>
 <div class="more">${button('resources.html','Browse free resources','ink')}</div></section>`,'Preview upcoming Studio of One bundles for researching and making films.')
-const waitlist = `<div class="waitlist">
-  <div class="sender-form-field" data-sender-form-id="2f3ddbd6e1b1463dFOA"></div>
-  <a class="btn primary waitlistFallback" href="https://stats.sender.net/forms/dGZ5j3/view">Join the waitlist ${diag}</a>
+const waitlist = placement => `<div class="waitlist">
+  <noscript><a class="btn primary" href="https://stats.sender.net/forms/dGZ5j3/view">Join the waitlist</a></noscript>
+  <form class="signup" data-placement="${placement}" method="post" aria-label="Challenge waitlist" hidden>
+    <div class="entry">
+      <input type="email" name="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" maxlength="254" pattern=".+@.+[.].+" required>
+      <button type="submit">Join the waitlist <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="choice"><input id="consent-${placement}" name="consent" type="checkbox" required value="yes"><div><label for="consent-${placement}">Add me to the Studio of One email list and let me know when the challenge opens.</label> <a href="#waitlist-privacy">Privacy policy</a></div></div>
+    <div class="verification"></div>
+    <div class="signupError" role="alert"></div>
+  </form>
+  <div class="joined" role="status" tabindex="-1" hidden>
+    <strong>You’re on the list. 🙌</strong>
+    <p>Check your inbox for a welcome email from Chase Premone. I’ve got a question for you.</p>
+    <p>Using Gmail? If it lands in <b>Promotions</b>, move it to <b>Primary</b> so you don’t miss the launch.</p>
+    <p>Using Outlook? If it’s in <b>Junk</b>, select <b>It’s not junk</b>.</p>
+  </div>
 </div>`
 const audiences = [
  ['01-content-creators','Content creators','A creator wearing orange headphones edits a film at his desk','Whether you make long-form videos for YouTube or short clips for Instagram and TikTok, use AI to research ideas, write in your own voice and spend less time in the edit.'],
@@ -214,7 +228,7 @@ page('challenge',`
     <div class="eyebrow mono"><i></i>30-day AI creator challenge <span>Self-paced</span></div>
     <h1>Become a<br><span>Studio of One.</span></h1>
     <p>Learn how to use AI to do the work of an entire creative team, from your first idea to the moment you hit publish.</p>
-    ${waitlist}
+    ${waitlist('top')}
     <div class="actions"><a class="inline" href="#plan">What you’ll learn ${down}</a>
     <a class="host" href="#chase">${img('chase-orange','','eager')} With Chase Premone</a></div>
   </div>
@@ -247,7 +261,7 @@ page('challenge',`
       <h2 id="opening">Want in<span>?</span></h2>
       <p>I’ll email you as soon as enrollment opens.</p>
     </div>
-    ${waitlist}
+    ${waitlist('middle')}
   </div>
 </section>
 <section class="teacher" id="chase"><div class="wrap band">
@@ -272,7 +286,7 @@ page('challenge',`
   <p>Bring the idea you’ve been putting off. Let’s figure out how you can make it with the time and budget you have.</p></div>
   <div class="offer"><h3>Join the waitlist<span>.</span></h3>
   <ul>${['30-day challenge at your own pace','Recorded walkthroughs and project files','AI skills, prompts and digital assets'].map(s=>`<li>${check}${s}</li>`).join('')}</ul>
-  ${waitlist}
+  ${waitlist('bottom')}
   <a class="inline planner" href="studio-brief.txt" download>Get the free planner ${fileIcon}</a>
   </div>
   <details id="waitlist-privacy"><summary>Waitlist privacy policy</summary>
