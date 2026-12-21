@@ -91,7 +91,8 @@ body.resources{--black:#0e0e0e;--orange:#ff642b;--hair:#2a2a2a;background:var(--
 #gate-status:not(:empty){margin:14px 0 0;color:#ffd6ba;line-height:1.4;font-size:14px;text-align:center}
 #downloads a:hover,#downloads a:focus-visible{color:var(--orange)}
 #downloads .icon{flex-shrink:0}
-.forget-library{color:#b4b4b4}
+.lib-copy:has(.lib-actions[hidden]) p{margin-bottom:0}
+@media(min-width:641px){.showcase:has(.lib-actions[hidden]) .prints{width:33%;right:4%}}
 .gate-fine{margin:14px auto 0;text-align:center;line-height:1.45;font-size:12.5px;letter-spacing:-.005em;color:#b3b3b3;text-wrap:balance}
 .privacy-toggle{text-decoration:underline;text-underline-offset:2px}
 #privacy-copy{font-size:13px;color:#d7d7d7;line-height:1.5;padding:15px 0 3px}

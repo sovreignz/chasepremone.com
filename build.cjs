@@ -27,7 +27,7 @@ function page(id,content,description){
   if (location.pathname === '/challenge.html') history.replaceState(history.state, '', '/challenge' + location.search + location.hash)
 </script>
 <script defer src="waitlist.js?v=2"></script>`:id==='resources'?
-`<link rel="stylesheet" href="library.css?v=1"><script defer src="library.js?v=1"></script>
+`<link rel="stylesheet" href="library.css?v=2"><script defer src="library.js?v=2"></script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chase Premone">

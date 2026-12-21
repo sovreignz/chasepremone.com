@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action https://studio-of-one-prompts.premonec.workers.dev/library; connect-src https://studio-of-one-prompts.premonec.workers.dev/library">
 <link rel="canonical" href="https://chasepremone.com/resources">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="library.css?v=1"><script defer src="library.js?v=1"></script>
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="library.css?v=2"><script defer src="library.js?v=2"></script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chase Premone">
@@ -34,7 +34,6 @@
         <div class="lib-actions">
           <button type="button" class="btn primary" data-open="join" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 10V7a4 4 0 1 1 8 0M12 14v3"/></svg> <span>Unlock all resources for free</span></button>
           <button type="button" class="returning" data-open="access" aria-haspopup="dialog">Already subscribed?</button>
-          <button type="button" class="returning forget-library" hidden>Lock on this device</button>
         </div>
       </div>
       <div class="prints" aria-hidden="true">
@@ -104,7 +103,7 @@
             <button type="submit" class="btn primary" id="gate-action"><span>Subscribe and get access to every resource.</span></button>
             <p id="gate-status" role="status"></p>
             <p class="gate-fine"><span id="gate-notice"></span> <button type="button" class="privacy-toggle" aria-expanded="false" aria-controls="privacy-copy">Privacy</button></p>
-            <p id="privacy-copy" hidden>I use Sender to send my newsletter and your library link. I save your signup details while I process the request and keep a record of your consent. This browser remembers your access until you lock the library or clear your site data.</p>
+            <p id="privacy-copy" hidden>I use Sender to send my newsletter and your library link. I save your signup details while I process the request and keep a record of your consent. This browser remembers your access so you can come back without entering your email again.</p>
             <button type="button" class="gate-switch"></button>
           </form>
           <div id="downloads" hidden>

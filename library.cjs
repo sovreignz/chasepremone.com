@@ -43,7 +43,6 @@ function render({svg, img, right, diag}) {
         <div class="lib-actions">
           <button type="button" class="btn primary" data-open="join" aria-haspopup="dialog">${svg(unlock)} <span>Unlock all resources for free</span></button>
           <button type="button" class="returning" data-open="access" aria-haspopup="dialog">Already subscribed?</button>
-          <button type="button" class="returning forget-library" hidden>Lock on this device</button>
         </div>
       </div>
       <div class="prints" aria-hidden="true">
@@ -97,7 +96,7 @@ function render({svg, img, right, diag}) {
             <button type="submit" class="btn primary" id="gate-action"><span>${subscribe}</span></button>
             <p id="gate-status" role="status"></p>
             <p class="gate-fine"><span id="gate-notice"></span> <button type="button" class="privacy-toggle" aria-expanded="false" aria-controls="privacy-copy">Privacy</button></p>
-            <p id="privacy-copy" hidden>I use Sender to send my newsletter and your library link. I save your signup details while I process the request and keep a record of your consent. This browser remembers your access until you lock the library or clear your site data.</p>
+            <p id="privacy-copy" hidden>I use Sender to send my newsletter and your library link. I save your signup details while I process the request and keep a record of your consent. This browser remembers your access so you can come back without entering your email again.</p>
             <button type="button" class="gate-switch"></button>
           </form>
           <div id="downloads" hidden>

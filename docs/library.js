@@ -12,13 +12,11 @@
   const offer = element('#gate-offer')
   const switchMode = element('.gate-switch')
   const invitation = element('#invitation')
-  const initialInvitation = invitation.textContent
   const form = element('#library-signup')
   const email = element('#library-email')
   const status = element('#gate-status')
   const submit = element('#gate-action')
-  const forget = element('.forget-library')
-  const joinButton = element('[data-open="join"]')
+  const actions = element('.lib-actions')
   const subscribeLabel = element('#gate-action span').textContent
   const accessButton = element('[data-open="access"]')
   const privacy = element('.privacy-toggle')
@@ -132,14 +130,11 @@
     gate.showModal()
     if (!files && !busy) email.focus({preventScroll:true})
   }
-  function setAccess(list) {
+  function unlock(list) {
     files = list
-    const on = Boolean(files)
-    joinButton.hidden = accessButton.hidden = on
-    forget.hidden = !on
-    invitation.textContent = on ? 'You’re in. Choose any resource to download the files.' : initialInvitation
-    cards.forEach(card => { card.querySelector('.lock-icon').hidden = on })
-    if (!on) downloads.querySelector('ul').replaceChildren()
+    actions.hidden = true
+    invitation.textContent = 'You’re in. Choose any resource to download the files.'
+    cards.forEach(card => { card.querySelector('.lock-icon').hidden = true })
   }
 
   async function request(fields) {
@@ -163,6 +158,7 @@
   }
   function report(message) {
     setBusy(false)
+    if (!files) actions.hidden = false
     status.textContent = message
     if (!gate.open) invitation.textContent = message
   }
@@ -174,7 +170,7 @@
     if (result.state === 'unlocked' && validKey(key) && validFiles(result.files)) {
       remember(key)
       setBusy(false)
-      setAccess(result.files)
+      unlock(result.files)
       form.reset()
       returning = false
       status.textContent = ''
@@ -242,13 +238,6 @@
     renderGate()
     email.focus({preventScroll:true})
   })
-  forget.addEventListener('click', () => {
-    task++
-    clearTimeout(timer)
-    remember(null)
-    setAccess(null)
-    joinButton.focus({preventScroll:true})
-  })
   element('.gate-close').addEventListener('click', () => gate.close())
   element('#downloads > button').addEventListener('click', () => {
     query.value = ''
@@ -270,6 +259,7 @@
       history.replaceState(null,'','/resources' + location.search + (link ? '' : location.hash))
     }
     if (validKey(key)) {
+      actions.hidden = true
       invitation.textContent = 'Opening your library…'
       start({mode:'open',key},link ? 'link' : 'saved')
     } else if (link) {
