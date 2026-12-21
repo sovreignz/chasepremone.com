@@ -1,7 +1,4 @@
 (() => {
-  const endpoint = 'https://studio-of-one-prompts.premonec.workers.dev/challenge-waitlist'
-  const forms = [...document.querySelectorAll('form.signup')]
-  let loading, pending = false
   function showPrivacy() {
     if (location.hash === '#waitlist-privacy') {
       const policy = document.getElementById('waitlist-privacy')
@@ -11,92 +8,73 @@
   showPrivacy()
   window.addEventListener('hashchange', showPrivacy)
 
-  function loadVerification() {
-    if (window.turnstile?.render) return Promise.resolve()
-    if (!loading) loading = new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      const fail = () => {
-        script.remove()
-        loading = null
-        reject(new Error('Verification unavailable'))
-      }
-      const timeout = setTimeout(fail, 15000)
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-      script.async = true
-      script.onload = () => { clearTimeout(timeout); resolve() }
-      script.onerror = () => { clearTimeout(timeout); fail() }
-      document.head.append(script)
-    })
-    return loading
-  }
-
-  async function join(form, fields) {
-    await loadVerification()
-    const box = form.querySelector('.verification')
-    let widget, timer
-    try {
-      const token = await new Promise((resolve, reject) => {
-        timer = setTimeout(reject, 110000)
-        widget = window.turnstile.render(box, {
-          sitekey: '0x4AAAAAAG3EaS9vmxWhy3Xu', action: 'challenge_waitlist',
-          theme: 'dark', appearance: 'interaction-only', size: box.clientWidth < 300 ? 'compact' : 'flexible',
-          callback: resolve, 'timeout-callback': reject, 'expired-callback': reject,
-          'error-callback': () => { reject(); return true }, retry: 'never'
-        })
-      })
-      const response = await fetch(endpoint, {
-        method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'strict-origin',
-        signal: AbortSignal.timeout(32000),
-        body: new URLSearchParams({email: fields.get('email').trim(), consent: fields.get('consent'),
-          placement: form.dataset.placement, 'cf-turnstile-response': token})
-      })
-      return response.ok && (await response.json()).ok === true
-    } finally {
-      clearTimeout(timer)
-      if (widget != null) window.turnstile.remove(widget)
-    }
-  }
-
+  // The same forms also work as regular POSTs without this script.
+  if (!window.fetch || !window.AbortController || !window.URLSearchParams || !window.FormData) return
+  const forms = [...document.querySelectorAll('form.signup[action]')]
+  let busy = false
   for (const form of forms) {
+    const status = form.querySelector('.signupError')
+    form.addEventListener('input', () => status.replaceChildren())
     form.addEventListener('submit', async event => {
+      if (busy || form.hidden) return event.preventDefault()
+      const body = new URLSearchParams(new FormData(form))
       event.preventDefault()
-      if (pending || form.hidden || !form.reportValidity()) return
-      pending = true
-      const status = form.querySelector('.signupError')
+      busy = true
       const button = form.querySelector('button')
-      const fields = new FormData(form)
-      status.replaceChildren()
-      form.setAttribute('aria-busy', 'true')
-      button.disabled = true
-      form.elements.email.readOnly = true
-      form.elements.consent.disabled = true
       const label = button.firstChild
       const previous = label.textContent
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 23000)
+      status.textContent = ''
       label.textContent = 'Joining… '
+      form.setAttribute('aria-busy', 'true')
+      for (const item of forms) {
+        item.elements.email.readOnly = true
+        item.querySelector('button').disabled = true
+      }
       try {
-        if (!await join(form, fields)) throw new Error()
+        const response = await fetch(form.action, {
+          method:'POST', credentials:'omit', redirect:'error', referrerPolicy:'strict-origin',
+          headers:{Accept:'application/json'}, body, signal:controller.signal
+        })
+        const result = await response.json()
+        const queued = response.status === 202 && result.pending === true
+        if (!queued && !(response.status === 200 && result.ok === true)) {
+          if ([400, 422, 429].includes(response.status) && result.message) {
+            status.textContent = result.message
+            return
+          }
+          throw new Error('Unconfirmed signup')
+        }
         for (const item of forms) {
+          const notice = item.nextElementSibling
+          if (queued) {
+            notice.querySelector('strong').textContent = 'I’ve got your request.'
+            notice.querySelector('p').textContent = 'I’ll keep trying to add you for the next 24 hours. If you don’t hear from me by then, email contact@chasepremone.com.'
+            for (const p of notice.querySelectorAll('p ~ p')) p.remove()
+          }
           item.reset()
           item.hidden = true
-          item.nextElementSibling.hidden = false
+          notice.hidden = false
         }
         const notice = form.nextElementSibling
-        notice.focus({preventScroll: true})
-        notice.scrollIntoView({block: 'nearest', behavior: 'instant'})
+        notice.focus({preventScroll:true})
+        notice.scrollIntoView({block:'nearest',behavior:'auto'})
       } catch {
-        const fallback = document.createElement('a')
-        fallback.href = 'https://stats.sender.net/forms/dGZ5j3/view'
-        fallback.textContent = 'use the backup form'
-        status.replaceChildren('I couldn’t confirm your signup. Try again or ', fallback, '.')
+        const backup = document.createElement('a')
+        backup.href = form.action
+        backup.textContent = 'open the backup form'
+        status.replaceChildren('I couldn’t confirm your signup. Try again or ', backup, '.')
       } finally {
-        form.removeAttribute('aria-busy')
-        pending = false
+        clearTimeout(timer)
         label.textContent = previous
-        button.disabled = false
-        form.elements.email.readOnly = false
-        form.elements.consent.disabled = false
+        form.removeAttribute('aria-busy')
+        for (const item of forms) {
+          item.elements.email.readOnly = false
+          item.querySelector('button').disabled = false
+        }
+        busy = false
       }
     })
-    form.hidden = false
   }
 })()

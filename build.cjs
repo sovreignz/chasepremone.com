@@ -22,11 +22,11 @@ function page(id,content,description){
 <link rel="canonical" href="https://chasepremone.com/${id==='index'?'':['challenge','resources'].includes(id)?id:id+'.html'}">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>${id==='challenge'?`
-<link rel="stylesheet" href="waitlist.css?v=2">
+<link rel="stylesheet" href="waitlist.css?v=3">
 <script>
   if (location.pathname === '/challenge.html') history.replaceState(history.state, '', '/challenge' + location.search + location.hash)
 </script>
-<script defer src="waitlist.js?v=2"></script>`:id==='resources'?
+<script defer src="waitlist.js?v=3"></script>`:id==='resources'?
 `<link rel="stylesheet" href="library.css?v=2"><script defer src="library.js?v=2"></script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
@@ -100,19 +100,20 @@ page('store',`<section class="wrap block">${title('Studio of One','Store','<div 
 <div class="products">${packs.map(([n,s,t,kind,desc,list])=>`<article><div class="cover">${img(s,'','eager')}<div class="mono">Studio of One <span>Vol. ${n}</span></div><h2>${t}<em>.</em></h2></div><h3>${kind}</h3><p>${desc}</p><details><summary>What’s in the bundle?</summary><p>${list}</p></details></article>`).join('')}</div>
 <div class="more">${button('/resources','Browse free resources','ink')}</div></section>`,'Preview upcoming Studio of One bundles for researching and making films.')
 const waitlist = placement => `<div class="waitlist">
-  <noscript><a class="btn primary" href="https://stats.sender.net/forms/dGZ5j3/view">Join the waitlist</a></noscript>
-  <form class="signup" data-placement="${placement}" method="post" aria-label="Challenge waitlist" hidden>
+  <form class="signup" data-placement="${placement}" action="https://studio-of-one-prompts.premonec.workers.dev/challenge-waitlist" method="post" aria-label="Challenge waitlist">
+    <input type="hidden" name="placement" value="${placement}">
+    <input type="hidden" name="consent" value="waitlist">
+    <label class="waitlist-trap" aria-hidden="true">Leave blank<input name="company_page" tabindex="-1" autocomplete="off"></label>
     <div class="entry">
-      <input type="email" name="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" maxlength="254" pattern=".+@.+[.].+" required>
+      <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Your email address" aria-label="Your email address" aria-describedby="terms-${placement}" maxlength="254" pattern=".+@.+[.].+" required>
       <button type="submit">Join the waitlist <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     </div>
-    <div class="choice"><input id="consent-${placement}" name="consent" type="checkbox" required value="yes"><div><label for="consent-${placement}">Add me to the Studio of One email list and let me know when the challenge opens.</label> <a href="#waitlist-privacy">Privacy policy</a></div></div>
-    <div class="verification"></div>
+    <div class="choice" id="terms-${placement}">I’ll email you Studio of One updates and let you know when enrollment opens. Unsubscribe anytime. <a href="#waitlist-privacy">Privacy policy</a></div>
     <div class="signupError" role="alert"></div>
   </form>
   <div class="joined" role="status" tabindex="-1" hidden>
-    <strong>You’re on the list. 🙌</strong>
-    <p>Check your inbox for a welcome email from Chase Premone. I’ve got a question for you.</p>
+    <strong>You’re on the waitlist. 🙌</strong>
+    <p>I’ll email you when enrollment opens. If you just joined, check your inbox for a note from me.</p>
     <p>Using Gmail? If it lands in <b>Promotions</b>, move it to <b>Primary</b> so you don’t miss the launch.</p>
     <p>Using Outlook? If it’s in <b>Junk</b>, select <b>It’s not junk</b>.</p>
   </div>
@@ -247,7 +248,7 @@ page('challenge',`
   ${waitlist('bottom')}
   </div>
   <details id="waitlist-privacy"><summary>Waitlist privacy policy</summary>
-    <p>When you join, I use Sender to store your email address and send you Studio of One updates, including a heads-up when the challenge opens. You can unsubscribe using the link in any email or contact me at <a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a> to have your address removed.</p>
+    <p>When you join, I use Sender to store your email address and send you Studio of One updates, including a heads-up when the challenge opens. I record when and where you signed up and what you agreed to. Cloudflare processes the signup and briefly counts requests using a hashed network address to limit spam. If Sender is busy, I keep your email in a retry queue for up to 24 hours. You can unsubscribe using the link in any email or contact me at <a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a> to have your address removed.</p>
   </details>
 </div></section>`,'Become a Studio of One with Chase Premone. A self-paced, 30-day challenge to learn how to combine AI tools and create independently from idea to publication.')
 

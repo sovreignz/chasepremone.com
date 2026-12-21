@@ -31,9 +31,8 @@
 .signup button{border-radius:28px;background:var(--orange);color:#141411;min-height:50px;display:flex;gap:9px;align-items:center;justify-content:center;font:630 15px/1.25 Inter,Arial,sans-serif;letter-spacing:-.025em;padding:0 18px}
 .signup button:hover{background:#ff8453}
 .signup button:disabled{cursor:wait;opacity:.75}
-.signup .choice{margin:14px 4px 0;display:flex;align-items:flex-start;gap:10px;color:#deded8;font:440 13px/1.45 Inter,Arial,sans-serif;letter-spacing:-.01em}
-.signup input[type=checkbox]{flex:none;width:18px;height:18px;margin:1px 0 0;cursor:pointer;accent-color:var(--orange);color-scheme:dark}
-.signup label{cursor:pointer}
+.signup .choice{margin:14px 4px 0;display:block;color:#deded8;font:440 13px/1.45 Inter,Arial,sans-serif;letter-spacing:-.01em}
+.signup .waitlist-trap{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .signup .choice a,.signupError a{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .signupError:not(:empty){margin-top:12px;font-size:14px;color:#ffb394}
 .joined strong{font-size:22px;letter-spacing:-.04em}
@@ -41,8 +40,5 @@
 .joined b{color:#fff}
 @container (max-width:425px){.signup,.joined{padding:14px}.signup .entry{grid-template-columns:1fr}.signup .choice{margin-inline:1px}}
 
-.signup .verification{display:flex;justify-content:center}
-.signup .verification:has(iframe:not([style*="height: 0px"])){margin-top:10px}
-.signup .verification:empty{margin:0}
 .signup button[disabled] svg{display:none}
 .waitlist .joined:focus{outline:none}
