@@ -1,30 +1,49 @@
 const fs=require('node:fs'),path=require('node:path')
 const write=(file,content)=>fs.writeFileSync(path.join(__dirname,'docs',file),content)
 const links={index:'Home',films:'Films',resources:'Resources',store:'Store',challenge:'Challenge',partnerships:'Partnerships',contact:'Work with me'}
-const youtube='https://www.youtube.com/@chasepremone',notes='https://chasepremone.substack.com/',lessons='https://joinstudioofone.com/kit/'
+const youtube='https://www.youtube.com/@chasepremone',notes='https://chasepremone.substack.com/'
 const svg=(d,cls='')=>'<svg class="icon '+cls+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 const right=svg('M3 12h17m-7-7 7 7-7 7'),diag=svg('M5 19 19 5M6 5h13v13'),down=svg('M12 3v17m-7-7 7 7 7-7'),play='<svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 3v14l12-7z"/></svg>'
 const img=(name,alt='',load='lazy')=>`<img src="assets/${name}.webp" alt="${alt}" loading="${load}" draggable="false">`
 const brand='<a class="brand" href="index.html" aria-label="Chase Premone home"><img width="67" height="36" alt="" src="assets/mark.svg"></a>'
 const button=(url,text,style='primary',icon=right)=>`<a class="btn ${style}" href="${url}">${text} ${icon}</a>`
 const heading=(title,url,label)=>`<div class="sectionhead"><h2>${title}</h2><a class="inline" href="${url}">${label} ${url.startsWith('https:')?diag:right}</a></div>`
-const footer=`<footer><div class="wrap"><div class="footnav">${brand}<a href="films.html">Films</a><a href="resources.html">Free resources</a><a href="/challenge">Challenge</a><a href="store.html">Store</a><a href="partnerships.html">Partnerships</a><a href="contact.html">Work with me ${diag}</a></div><div class="footbase"><span>© Chase Premone</span><a href="https://joinstudioofone.com/">Studio of One ${diag}</a><a href="${youtube}">YouTube ${diag}</a><a href="${notes}">Substack ${diag}</a><a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a></div></div></footer>`
+const footer=`<footer><div class="wrap"><div class="footnav">${brand}<a href="films.html">Films</a><a href="/resources">Free resources</a><a href="/challenge">Challenge</a><a href="store.html">Store</a><a href="partnerships.html">Partnerships</a><a href="contact.html">Work with me ${diag}</a></div><div class="footbase"><span>© Chase Premone</span><a href="https://joinstudioofone.com/">Studio of One ${diag}</a><a href="${youtube}">YouTube ${diag}</a><a href="${notes}">Substack ${diag}</a><a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a></div></div></footer>`
 function page(id,content,description){
- const nav=Object.entries(links).map(([slug,name])=>`<a href="${slug==='challenge'?'/challenge':slug+'.html'}" ${slug===id?'aria-current="page"':''}>${name}</a>`)
+ const nav=Object.entries(links).map(([slug,name])=>`<a href="${['challenge','resources'].includes(slug)?'/'+slug:slug+'.html'}" ${slug===id?'aria-current="page"':''}>${name}</a>`)
  const header=`<header><div class="wrap topbar">${brand}<nav id="menu" aria-label="Main">${nav.slice(0,-1).join('')}</nav>${button('contact.html','Work with me','contact',diag)}<button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></header>`
  write(id+'.html',`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${id==='index'?'Chase Premone — Documentary filmmaker':(id==='challenge'?'Studio of One · 30-day challenge':links[id])+' — Chase Premone'}</title>
-<meta name="description" content="${description}">
-<link rel="canonical" href="https://chasepremone.com/${id==='index'?'':id==='challenge'?'challenge':id+'.html'}">
+<title>${id==='index'?'Chase Premone — Documentary filmmaker':(id==='challenge'?'Studio of One · 30-day challenge':id==='resources'?'Free resources':links[id])+' — Chase Premone'}</title>
+<meta name="description" content="${description}">${id==='resources'?`
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action https://studio-of-one-prompts.premonec.workers.dev/library; connect-src https://studio-of-one-prompts.premonec.workers.dev/library">`:''}
+<link rel="canonical" href="https://chasepremone.com/${id==='index'?'':['challenge','resources'].includes(id)?id:id+'.html'}">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>${id==='challenge'?`
 <link rel="stylesheet" href="waitlist.css?v=2">
 <script>
   if (location.pathname === '/challenge.html') history.replaceState(history.state, '', '/challenge' + location.search + location.hash)
 </script>
-<script defer src="waitlist.js?v=2"></script>`:''}</head>
+<script defer src="waitlist.js?v=2"></script>`:id==='resources'?
+`<link rel="stylesheet" href="library.css?v=1"><script defer src="library.js?v=1"></script>
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chase Premone">
+<meta property="og:url" content="https://chasepremone.com/resources">
+<meta property="og:title" content="Free resources · Chase Premone">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="https://chasepremone.com/assets/library/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Free resources from Chase Premone’s videos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free resources · Chase Premone">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="https://chasepremone.com/assets/library/share-wide.jpg">
+<meta name="twitter:image:alt" content="Free resources from Chase Premone’s videos">`:''}</head>
 <body class="${id}"><a class="skip" href="#main">Skip to content</a>${header}
 <main id="main">${content}</main>${footer}</body></html>\n`)
 }
@@ -40,7 +59,7 @@ const hero=`<section class="hero" aria-label="Chase Premone">
 <div class="wrap intro"><div class="eyebrow mono"><i></i>Documentary filmmaker</div>
 <h1>Chase<br>Premone<span>.</span></h1>
 <p>I make films about how the world works.<br>I teach creators how to work with AI.</p>
-<div class="actions">${button('resources.html','Free resources')}${button('/challenge','Explore the challenge','secondary',diag)}</div></div>
+<div class="actions">${button('/resources','Free resources')}${button('/challenge','Explore the challenge','secondary',diag)}</div></div>
 <div class="wrap herofoot"><a class="scroll mono" href="#studio">${down} Scroll to explore</a>
 <div class="controls" role="group" aria-label="Featured work"><button data-dir="-1" aria-label="Previous image">${right}</button>
 <div class="thumbs">${slides.map(([s,t],i)=>`<button data-index="${i}" aria-label="${t}" aria-pressed="${!i}">${img(s,'','eager')}</button>`).join('')}</div>
@@ -74,72 +93,12 @@ const studies=`<section class="studyBand" id="visuals"><div class="wrap block">
 page('index',hero+studio+featured+studies,'Watch Chase Premone’s documentaries, explore his filmmaking resources and discover the Studio of One challenge.')
 const title=(label,text,extra='')=>`<div class="mast"><div><div class="kicker mono">${label}</div><h1>${text}<span>.</span></h1></div>${extra}</div>`
 page('films',`<section class="wrap block">${title('Reality Check','Films',button(youtube,'YouTube','ink',diag))}${filmGrid(4)}</section>`,'Watch Chase Premone’s Reality Check documentaries and films about the creative process.')
-const templates=[
- ['01','Story','Story brief','story-brief','Turn a question into a scene you can film.',`Working title  ______________________
-
-Start with something you noticed. What made you stop and look twice?
-Example — The waterfall at Changi Airport sits off to one side.
-
-The question I want to answer
-_________________________________________________________
-
-The first shot that will make someone else ask it
-_________________________________________________________
-
-My best guess, and what would prove me wrong
-_________________________________________________________
-
-Who can answer this? What source can I check?
-_________________________________________________________
-
-A shot that shows the answer without a voiceover
-_________________________________________________________
-
-Return to the opening image. What will the viewer notice now?
-_________________________________________________________`],
- ['02','Shooting','Location shot list','shot-list','Get enough coverage to cut a full scene.',`Location _____________   Time _____________   Access confirmed [ ]
-
-Choose one action you can follow from start to finish.
-Example — A vendor opens a street stall before sunrise.
-
-[ ] Wide. Where are we? Hold the frame as someone enters.
-[ ] Medium. Follow the action from start to finish without cutting.
-[ ] Close. What are their hands doing? Record the sound up close.
-[ ] Reverse. Show what they see or who is watching.
-[ ] Detail. Find one clue about the place or the time of day.
-[ ] Exit. Hold the frame for five seconds after the action ends.
-[ ] Sound. Record 30 seconds of the location without talking.
-
-Before you leave, play back the key shot with headphones.
-Missing angle _____________   Best take _____________`],
- ['03','Editing','Rough cut checklist','rough-cut','Find the moment your story loses the viewer.',`Project _____________   Cut number ______    Date ___________
-
-Watch once without stopping. Write down the first moment you wanted
-to skip ahead. Timecode __________    What was missing? ___________
-
-[ ] Look at the first 30 seconds. Can a viewer tell what question
-    the film is going to answer?
-[ ] Mute the timeline. Mark any shot that needs a clearer angle.
-[ ] Listen without looking. Cut lines that repeat the same thought.
-[ ] Match every factual claim to a source or an on-camera observation.
-[ ] Play the ending. Does it answer the question from the opening?
-[ ] Show one person the cut. Ask where they got confused.
-[ ] Watch the export on a phone. Check captions and dialogue levels.
-
-Timecode       Problem                  Try on the next pass
-________       __________________       __________________________
-________       __________________       __________________________
-________       __________________       __________________________`]]
-for(const [,,t,slug,,body] of templates)write(slug+'.txt',`STUDIO OF ONE   /   ${t.toUpperCase()}\nChase Premone   •   chasepremone.com\n\n${body}\n`)
-const fileIcon=svg('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4')
-page('resources',`<section class="wrap block">${title('Studio of One','Free resources')}
-<div class="banner">${img('filmbag','','eager')}<div><div class="mono kicker">Free email series</div><h2>Studio of One<br>Starter Kit</h2><p>Five lessons over ten days on making a film by yourself. After that, I’ll send you one email a week.</p>${button(lessons,'Explore the starter kit','primary',diag)}</div></div>
-<div class="downloads"><div class="sectionhead"><h2>Templates</h2><span class="mono">Free .txt files</span></div>
-${templates.map(([n,label,t,slug,desc])=>`<a class="row download" aria-label="Download ${t} as a text file" href="${slug}.txt" download><span class="mono">${n} <i>/</i> ${label}</span><div><h3>${t}</h3><p>${desc}</p></div><span class="inline">Download ${fileIcon}</span></a>`).join('')}</div></section>`,'Browse the Studio of One starter kit and download free tools for planning, shooting and editing your film.')
+const renderLibrary = require('./library.cjs')
+page('resources',renderLibrary({svg,img,right,diag}),'Get the free guides, prompts and project files from Chase Premone’s videos.')
 const packs=[['01','contours','Research agents','Agent files','Build a research brief from your source material.','A source tracker, a fact-checking agent and a sample brief for a short documentary.'],['02','emulsion','Filmmaking skills','Skill files','Turn your brief into a plan for the shoot and edit.','Skills for building a shot list, mapping out B-roll and reviewing a rough cut, with an example project.']]
 page('store',`<section class="wrap block">${title('Studio of One','Store','<div class="mono status">Coming soon</div>')}
 <div class="products">${packs.map(([n,s,t,kind,desc,list])=>`<article><div class="cover">${img(s,'','eager')}<div class="mono">Studio of One <span>Vol. ${n}</span></div><h2>${t}<em>.</em></h2></div><h3>${kind}</h3><p>${desc}</p><details><summary>What’s in the bundle?</summary><p>${list}</p></details></article>`).join('')}</div>
-<div class="more">${button('resources.html','Browse free resources','ink')}</div></section>`,'Preview upcoming Studio of One bundles for researching and making films.')
+<div class="more">${button('/resources','Browse free resources','ink')}</div></section>`,'Preview upcoming Studio of One bundles for researching and making films.')
 const waitlist = placement => `<div class="waitlist">
   <noscript><a class="btn primary" href="https://stats.sender.net/forms/dGZ5j3/view">Join the waitlist</a></noscript>
   <form class="signup" data-placement="${placement}" method="post" aria-label="Challenge waitlist" hidden>
