@@ -1,6 +1,13 @@
 // Only include selected resources from videos in this catalog. Public metadata only. Do not put member file URLs or addresses here.
 const resources = [
   {
+    id: 'remix', group: 'Guides', title: 'Music Video Remix',
+    art: 'library/remix', format: 'Prompt guide', files: 'PDF + TXT',
+    about: 'Recreate the glass shatter, moving cutouts and eclipse from my remix of Motion by BNYX® and Jack Harlow. Try all 16 prompts on your own footage.',
+    terms: 'remix motion bnyx jack harlow music video edit video editing ai reel masks masking freeze frame afterimage portal lens sunglasses ground sparks shatter glass eclipse orange transition vfx prompts codex claude code',
+    includes: ['Download the guide (PDF)', 'Download all 16 prompts (TXT)']
+  },
+  {
     id: 'looks', group: 'Guides', title: '17 Visual Aesthetics',
     art: 'library/looks', format: 'Prompt guide', files: 'PDF + TXT',
     about: 'Try all 17 looks from my reel, including liquid chrome and paper relief maps. Copy a prompt and swap in your own idea.',
