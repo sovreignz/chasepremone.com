@@ -29,7 +29,7 @@
       label.textContent = 'Joining… '
       form.setAttribute('aria-busy', 'true')
       for (const item of forms) {
-        item.elements.email.readOnly = true
+        item.elements.firstname.readOnly = item.elements.email.readOnly = true
         item.querySelector('button').disabled = true
       }
       try {
@@ -70,7 +70,7 @@
         label.textContent = previous
         form.removeAttribute('aria-busy')
         for (const item of forms) {
-          item.elements.email.readOnly = false
+          item.elements.firstname.readOnly = item.elements.email.readOnly = false
           item.querySelector('button').disabled = false
         }
         busy = false

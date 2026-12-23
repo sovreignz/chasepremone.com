@@ -13,6 +13,7 @@
   const switchMode = element('.gate-switch')
   const invitation = element('#invitation')
   const form = element('#library-signup')
+  const firstName = element('#library-firstname')
   const email = element('#library-email')
   const status = element('#gate-status')
   const submit = element('#gate-action')
@@ -93,6 +94,8 @@
       : returning ? 'Enter the email you used to subscribe. I’ll send you a fresh link to the library.'
       : offer.textContent
     offer.hidden = !detail || member
+    firstName.disabled = firstName.hidden = returning || member
+    firstName.required = !firstName.disabled
     form.hidden = member
     downloads.hidden = !member
     downloads.querySelector('ul').replaceChildren()
@@ -116,9 +119,13 @@
 
   function setBusy(value) {
     busy = value
-    submit.disabled = switchMode.disabled = email.readOnly = value
+    submit.disabled = switchMode.disabled = firstName.readOnly = email.readOnly = value
     submit.querySelector('span').textContent = value ? (returning ? 'Requesting your link…' : 'Checking your access…')
       : returning ? 'Email my access link' : subscribeLabel
+  }
+  function focusField() {
+    const field = returning ? email : firstName
+    field.focus({preventScroll:true})
   }
   function openGate(trigger) {
     selected = trigger.matches('.lib-card') ? trigger : null
@@ -128,7 +135,7 @@
     }
     renderGate()
     gate.showModal()
-    if (!files && !busy) email.focus({preventScroll:true})
+    if (!files && !busy) focusField()
   }
   function unlock(list) {
     files = list
@@ -208,6 +215,7 @@
       }
     }
     if (result.state === 'denied') return report('I couldn’t subscribe that address. Check your email address or use a different one.')
+    if (result.state === 'invalid_name') return report('Enter your first name and try again.')
     if (result.state === 'invalid') return report('Check the email address and try again.')
     if (result.state === 'slow') return report('Too many requests. Give it a few minutes and try again.')
     if (attempt < 2 && (fields.mode === 'open' || result.state === 'unavailable')) {
@@ -228,7 +236,10 @@
     if (busy || files) return
     const fields = {mode:returning ? 'recover' : 'join', email:email.value.trim(),
       pack:selected?.id || '', website:form.elements.website.value}
-    if (!returning) fields.consent = 'newsletter'
+    if (!returning) {
+      fields.firstname = firstName.value.trim()
+      fields.consent = 'newsletter'
+    }
     start(fields,fields.mode)
   })
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openGate(button)))
@@ -236,7 +247,7 @@
     returning = !returning
     status.textContent = ''
     renderGate()
-    email.focus({preventScroll:true})
+    focusField()
   })
   element('.gate-close').addEventListener('click', () => gate.close())
   element('#downloads > button').addEventListener('click', () => {

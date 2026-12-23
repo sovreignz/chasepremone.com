@@ -22,12 +22,12 @@ function page(id,content,description){
 <link rel="canonical" href="https://chasepremone.com/${id==='index'?'':['challenge','resources'].includes(id)?id:id+'.html'}">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>${id==='challenge'?`
-<link rel="stylesheet" href="waitlist.css?v=3">
+<link rel="stylesheet" href="waitlist.css?v=4">
 <script>
   if (location.pathname === '/challenge.html') history.replaceState(history.state, '', '/challenge' + location.search + location.hash)
 </script>
-<script defer src="waitlist.js?v=3"></script>`:id==='resources'?
-`<link rel="stylesheet" href="library.css?v=2"><script defer src="library.js?v=2"></script>
+<script defer src="waitlist.js?v=4"></script>`:id==='resources'?
+`<link rel="stylesheet" href="library.css?v=3"><script defer src="library.js?v=3"></script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chase Premone">
@@ -105,6 +105,7 @@ const waitlist = placement => `<div class="waitlist">
     <input type="hidden" name="consent" value="waitlist">
     <label class="waitlist-trap" aria-hidden="true">Leave blank<input name="company_page" tabindex="-1" autocomplete="off"></label>
     <div class="entry">
+      <input type="text" name="firstname" placeholder="First name" aria-label="First name" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="80" pattern=".*\\p{L}.*" title="Enter your first name" required>
       <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Your email address" aria-label="Your email address" aria-describedby="terms-${placement}" maxlength="254" pattern=".+@.+[.].+" required>
       <button type="submit">Join the waitlist <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     </div>
@@ -248,7 +249,7 @@ page('challenge',`
   ${waitlist('bottom')}
   </div>
   <details id="waitlist-privacy"><summary>Waitlist privacy policy</summary>
-    <p>When you join, I use Sender to store your email address and send you Studio of One updates, including a heads-up when the challenge opens. I record when and where you signed up and what you agreed to. Cloudflare processes the signup and briefly counts requests using a hashed network address to limit spam. If Sender is busy, I keep your email in a retry queue for up to 24 hours. You can unsubscribe using the link in any email or contact me at <a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a> to have your address removed.</p>
+    <p>When you join, I use Sender to store your first name and email address. I use your name to personalize my emails. I’ll send you Studio of One updates, including a heads-up when the challenge opens. I record when and where you signed up and what you agreed to. Cloudflare processes the signup and briefly counts requests using a hashed network address to limit spam. If Sender is busy, I keep your first name and email in a retry queue for up to 24 hours. You can unsubscribe using the link in any email or contact me at <a href="mailto:contact@chasepremone.com">contact@chasepremone.com</a> to have your details removed.</p>
   </details>
 </div></section>`,'Become a Studio of One with Chase Premone. A self-paced, 30-day challenge to learn how to combine AI tools and create independently from idea to publication.')
 

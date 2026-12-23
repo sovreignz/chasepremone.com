@@ -104,13 +104,14 @@ function render({svg, img, right, diag}) {
           <p id="gate-text"></p>
           <form id="library-signup" action="https://studio-of-one-prompts.premonec.workers.dev/library" method="post">
             <p id="gate-offer">Subscribe to my newsletter to download everything here. I’ll also email you a link for your other devices.</p>
+            <input id="library-firstname" type="text" name="firstname" placeholder="First name" aria-label="First name" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="80" pattern=".*\\p{L}.*" title="Enter your first name" required>
             <label for="library-email" class="lib-sr">Email address</label>
             <input type="email" id="library-email" name="email" placeholder="Your email address" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="none" aria-describedby="gate-notice">
             <label class="lib-sr" aria-hidden="true">Leave blank<input tabindex="-1" name="website" autocomplete="off"></label>
             <button type="submit" class="btn primary" id="gate-action"><span>${subscribe}</span></button>
             <p id="gate-status" role="status"></p>
             <p class="gate-fine"><span id="gate-notice"></span> <button type="button" class="privacy-toggle" aria-expanded="false" aria-controls="privacy-copy">Privacy</button></p>
-            <p id="privacy-copy" hidden>I use Sender to send my newsletter and your library link. I save your signup details while I process the request and keep a record of your consent. This browser remembers your access so you can come back without entering your email again.</p>
+            <p id="privacy-copy" hidden>I store your first name and email address in Sender so I can personalize my newsletter and send your library link. I save your signup details while I process the request and keep a record of your consent. This browser remembers your access so you can come back without entering your email again.</p>
             <button type="button" class="gate-switch"></button>
           </form>
           <div id="downloads" hidden>
