@@ -1,6 +1,13 @@
 // Only include selected resources from videos in this catalog. Public metadata only. Do not put member file URLs or addresses here.
 const resources = [
   {
+    id: 'muse', group: 'Guides', title: '6 Camera Moves',
+    art: 'library/muse', format: 'Prompt guide', files: 'PDF + TXT',
+    about: 'Fly through the window of a rally car, follow a drift and crane up over the Alps. Get my six Meta Muse Video 2 prompts and the Higgsfield setup.',
+    terms: 'plug camera moves with AI meta muse video 2.0 higgsfield api porsche yellow alpine fly through pullback tracking orbit roll crane prompts car filmmaking cinematic',
+    includes: ['Download the guide (PDF)', 'Download all 6 prompts (TXT)']
+  },
+  {
     id: 'remix', group: 'Guides', title: 'Music Video Remix',
     art: 'library/remix', format: 'Prompt guide', files: 'PDF + TXT',
     about: 'Recreate the glass shatter, moving cutouts and eclipse from my remix of Motion by BNYX® and Jack Harlow. Try all 16 prompts on your own footage.',
